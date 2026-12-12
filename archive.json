@@ -1651,7 +1651,8 @@
       "mediaType": "photograph",
       "sourceRole": "self_capture",
       "traits": [
-        "Kitchen worktops while food is being made"
+        "Kitchen worktops while food is being made",
+        "Light"
       ]
     },
     {
@@ -2728,7 +2729,8 @@
       "traits": [
         "Waiting for something warm",
         "The home workstation after dark",
-        "Pausing before going back to work"
+        "Composition",
+        "Light"
       ]
     },
     {
@@ -2809,7 +2811,9 @@
       "mediaType": "photograph",
       "sourceRole": "self_capture",
       "traits": [
-        "Cup and the marks around it"
+        "Cup and the marks around it",
+        "Color",
+        "Framing"
       ]
     },
     {
@@ -2830,7 +2834,8 @@
       "sourceRole": "self_capture",
       "traits": [
         "Cup and the marks around it",
-        "The desk around the yellow lamp"
+        "The desk around the yellow lamp",
+        "Framing"
       ]
     },
     {
@@ -3297,7 +3302,8 @@
       "traits": [
         "Through rain and glass",
         "Looking at what is behind the glass",
-        "Watching the light through a window"
+        "Watching the light through a window",
+        "Framing"
       ]
     },
     {
@@ -5535,7 +5541,8 @@
       "sourceRole": "self_capture",
       "traits": [
         "Getting work out of the studio",
-        "Pausing before going back to work"
+        "Composition",
+        "Setting"
       ]
     },
     {
@@ -5555,7 +5562,8 @@
       "mediaType": "photograph",
       "sourceRole": "received_from_friend",
       "traits": [
-        "Pausing before going back to work"
+        "Framing",
+        "Light"
       ]
     },
     {
@@ -5575,7 +5583,10 @@
       "mediaType": "photograph",
       "sourceRole": "received_from_friend",
       "traits": [
-        "Pausing before going back to work"
+        "Framing",
+        "Object",
+        "Light",
+        "Color"
       ]
     },
     {
@@ -5620,7 +5631,9 @@
       "sourceRole": "self_capture",
       "traits": [
         "Cup and the marks around it",
-        "Pausing before going back to work"
+        "Object",
+        "Composition",
+        "Color"
       ]
     },
     {
@@ -6172,7 +6185,8 @@
       "mediaType": "photograph",
       "sourceRole": "self_capture",
       "traits": [
-        "Cup and the marks around it"
+        "Cup and the marks around it",
+        "Color"
       ]
     },
     {
@@ -7044,7 +7058,8 @@
       "sourceRole": "received_from_friend",
       "traits": [
         "Campus through the shared spaces",
-        "Pausing before going back to work"
+        "Setting",
+        "Light"
       ]
     },
     {
@@ -7307,7 +7322,8 @@
       "traits": [
         "Through rain and glass",
         "Looking at what is behind the glass",
-        "Watching the light through a window"
+        "Watching the light through a window",
+        "Color"
       ]
     },
     {
@@ -7516,36 +7532,264 @@
   ],
   "links": [
     {
+      "id": "trace-f56-f55",
+      "source": "f56",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Framing",
+      "clue": "A slightly wider view of the table",
+      "reveal": "The wider frame includes more of the hanging light. The closer frame gives the person more space in the picture."
+    },
+    {
+      "id": "trace-f55-f56",
+      "source": "f55",
+      "target": "f56",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Framing",
+      "clue": "A closer view of the table",
+      "reveal": "The wider frame includes more of the hanging light. The closer frame gives the person more space in the picture."
+    },
+    {
+      "id": "trace-f56-f57",
+      "source": "f56",
+      "target": "f57",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Object",
+      "clue": "A green mug beside an empty chair",
+      "reveal": "A green mug sits on the wooden table in both photos. The chair is empty in one frame."
+    },
+    {
+      "id": "trace-f57-f56",
+      "source": "f57",
+      "target": "f56",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Object",
+      "clue": "A green mug beside an occupied chair",
+      "reveal": "A green mug sits on the wooden table in both photos. The chair is empty in one frame."
+    },
+    {
+      "id": "trace-f56-d30",
+      "source": "f56",
+      "target": "d30",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Light",
+      "clue": "Sunlight on the fridge",
+      "reveal": "In one photo, sunlight casts a window-shaped shadow on the fridge. In the other, the kitchen is lit from inside."
+    },
+    {
+      "id": "trace-d30-f56",
+      "source": "d30",
+      "target": "f56",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Light",
+      "clue": "Kitchen light against a blue window",
+      "reveal": "In one photo, sunlight casts a window-shaped shadow on the fridge. In the other, the kitchen is lit from inside."
+    },
+    {
+      "id": "trace-f56-d58",
+      "source": "f56",
+      "target": "d58",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Color",
+      "clue": "Warm light against blue glass",
+      "reveal": "Both photos have warm indoor light against cool blue windows. One is photographed through raindrops."
+    },
+    {
+      "id": "trace-d58-f56",
+      "source": "d58",
+      "target": "f56",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Color",
+      "clue": "A blue window behind a wooden table",
+      "reveal": "Both photos have warm indoor light against cool blue windows. One is photographed through raindrops."
+    },
+    {
+      "id": "trace-f56-f09",
+      "source": "f56",
+      "target": "f09",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Framing",
+      "clue": "The kitchen window fills the frame",
+      "reveal": "One photo frames the window and dish rack closely. The other shows the surrounding kitchen and table."
+    },
+    {
+      "id": "trace-f09-f56",
+      "source": "f09",
+      "target": "f56",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Framing",
+      "clue": "The window becomes part of the room",
+      "reveal": "One photo frames the window and dish rack closely. The other shows the surrounding kitchen and table."
+    },
+    {
+      "id": "trace-f55-d30",
+      "source": "f55",
+      "target": "d30",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Light",
+      "clue": "An orange patch of sunlight",
+      "reveal": "Look at where the warmer light lands in each picture, on the fridge in one and across the table in the other."
+    },
+    {
+      "id": "trace-d30-f55",
+      "source": "d30",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Light",
+      "clue": "Light reflected across the table",
+      "reveal": "Look at where the warmer light lands in each picture, on the fridge in one and across the table in the other."
+    },
+    {
+      "id": "trace-f57-l16",
+      "source": "f57",
+      "target": "l16",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Composition",
+      "clue": "An empty chair in front of a lit desk",
+      "reveal": "Both pictures have a chair with clothing draped over it and a cup on the surface beyond it."
+    },
+    {
+      "id": "trace-l16-f57",
+      "source": "l16",
+      "target": "f57",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Composition",
+      "clue": "An empty chair beside a green mug",
+      "reveal": "Both pictures have a chair with clothing draped over it and a cup on the surface beyond it."
+    },
+    {
+      "id": "trace-f57-e08",
+      "source": "f57",
+      "target": "e08",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Color",
+      "clue": "Green glaze at the edge of a book",
+      "reveal": "Both frames put a muted green cup against wood. The close-up gives the glaze much more of the frame."
+    },
+    {
+      "id": "trace-e08-f57",
+      "source": "e08",
+      "target": "f57",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Color",
+      "clue": "Muted green against a broad wooden surface",
+      "reveal": "Both frames put a muted green cup against wood. The close-up gives the glaze much more of the frame."
+    },
+    {
+      "id": "trace-f57-g12",
+      "source": "f57",
+      "target": "g12",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Composition",
+      "clue": "The table edge leads toward a model",
+      "reveal": "Both photos use a work surface in the foreground. The studio frame leads to a model and the kitchen frame to a green mug."
+    },
+    {
+      "id": "trace-g12-f57",
+      "source": "g12",
+      "target": "f57",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Composition",
+      "clue": "The table fills the foreground again",
+      "reveal": "Both photos use a work surface in the foreground. The studio frame leads to a model and the kitchen frame to a green mug."
+    },
+    {
+      "id": "trace-g12-h02",
+      "source": "g12",
+      "target": "h02",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Setting",
+      "clue": "Paper against a bank of tall windows",
+      "reveal": "Paper appears near tall glazing in both images. One sheet is held and the other lies on the studio table."
+    },
+    {
+      "id": "trace-h02-g12",
+      "source": "h02",
+      "target": "g12",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Setting",
+      "clue": "A sheet on a crowded studio table",
+      "reveal": "Paper appears near tall glazing in both images. One sheet is held and the other lies on the studio table."
+    },
+    {
+      "id": "trace-h02-l16",
+      "source": "h02",
+      "target": "l16",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Light",
+      "clue": "A small lamp at the desk",
+      "reveal": "The library is lit through tall windows. The desk is lit by one nearby lamp."
+    },
+    {
+      "id": "trace-l16-h02",
+      "source": "l16",
+      "target": "h02",
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Light",
+      "clue": "Daylight along the library windows",
+      "reveal": "The library is lit through tall windows. The desk is lit by one nearby lamp."
+    },
+    {
       "id": "trace-e08-e09",
       "source": "e08",
       "target": "e09",
-      "clue": "The cup barely moved. The frame did.",
-      "reveal": "The green cup, open book and coaster appear in both frames.",
-      "kind": "detail"
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Framing",
+      "clue": "More of the desk comes into view",
+      "reveal": "The cup and open book are prominent in both frames. The wider view also shows the chair and cables."
     },
     {
       "id": "trace-e09-e08",
       "source": "e09",
       "target": "e08",
-      "clue": "A closer look at the same cup.",
-      "reveal": "The green cup, open book and coaster appear in both frames.",
-      "kind": "detail"
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Framing",
+      "clue": "The cup fills the foreground",
+      "reveal": "The cup and open book are prominent in both frames. The wider view also shows the chair and cables."
     },
     {
       "id": "trace-e08-f21",
       "source": "e08",
       "target": "f21",
-      "clue": "The green rim shows up eight days later.",
-      "reveal": "Look at the green glaze, the coaster and the marks on the desk.",
-      "kind": "detail"
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Color",
+      "clue": "A similar green glaze under a yellow lamp",
+      "reveal": "The cups share a green-and-cream palette. The wider view brings the yellow lamp into frame."
     },
     {
       "id": "trace-f21-e08",
       "source": "f21",
       "target": "e08",
-      "clue": "Eight days earlier, a ring on the desk.",
-      "reveal": "Look at the green glaze, the coaster and the marks on the desk.",
-      "kind": "detail"
+      "kind": "detail",
+      "relation": "visual-observation",
+      "trait": "Color",
+      "clue": "A closer look at the green glaze",
+      "reveal": "The cups share a green-and-cream palette. The wider view brings the yellow lamp into frame."
     },
     {
       "id": "trace-e09-f13",
@@ -15294,106 +15538,6 @@
       "trait": "Remembering a place from a practical detail",
       "clue": "Remembering a place from a practical detail · later frame",
       "reveal": "Remembering a place from a practical detail connects “Closed kiosk” and “Architecture lift”."
-    },
-    {
-      "id": "trace-f55-f56",
-      "source": "f55",
-      "target": "f56",
-      "kind": "detail",
-      "relation": "shared-trait",
-      "trait": "Pausing before going back to work",
-      "clue": "Pausing before going back to work · later frame",
-      "reveal": "Pausing before going back to work connects “Taking a break” and “Another minute”."
-    },
-    {
-      "id": "trace-f56-f55",
-      "source": "f56",
-      "target": "f55",
-      "kind": "detail",
-      "relation": "shared-trait",
-      "trait": "Pausing before going back to work",
-      "clue": "Pausing before going back to work · earlier frame",
-      "reveal": "Pausing before going back to work connects “Another minute” and “Taking a break”."
-    },
-    {
-      "id": "trace-f56-f57",
-      "source": "f56",
-      "target": "f57",
-      "kind": "detail",
-      "relation": "shared-trait",
-      "trait": "Pausing before going back to work",
-      "clue": "Pausing before going back to work · later frame",
-      "reveal": "Pausing before going back to work connects “Another minute” and “Cup still there”."
-    },
-    {
-      "id": "trace-f57-f56",
-      "source": "f57",
-      "target": "f56",
-      "kind": "detail",
-      "relation": "shared-trait",
-      "trait": "Pausing before going back to work",
-      "clue": "Pausing before going back to work · earlier frame",
-      "reveal": "Pausing before going back to work connects “Cup still there” and “Another minute”."
-    },
-    {
-      "id": "trace-f57-g12",
-      "source": "f57",
-      "target": "g12",
-      "kind": "detail",
-      "relation": "shared-trait",
-      "trait": "Pausing before going back to work",
-      "clue": "Pausing before going back to work · earlier frame",
-      "reveal": "Pausing before going back to work connects “Cup still there” and “Dinner wasn't a break”."
-    },
-    {
-      "id": "trace-g12-f57",
-      "source": "g12",
-      "target": "f57",
-      "kind": "detail",
-      "relation": "shared-trait",
-      "trait": "Pausing before going back to work",
-      "clue": "Pausing before going back to work · later frame",
-      "reveal": "Pausing before going back to work connects “Dinner wasn't a break” and “Cup still there”."
-    },
-    {
-      "id": "trace-g12-h02",
-      "source": "g12",
-      "target": "h02",
-      "kind": "detail",
-      "relation": "shared-trait",
-      "trait": "Pausing before going back to work",
-      "clue": "Pausing before going back to work · later frame",
-      "reveal": "Pausing before going back to work connects “Dinner wasn't a break” and “Library break”."
-    },
-    {
-      "id": "trace-h02-g12",
-      "source": "h02",
-      "target": "g12",
-      "kind": "detail",
-      "relation": "shared-trait",
-      "trait": "Pausing before going back to work",
-      "clue": "Pausing before going back to work · earlier frame",
-      "reveal": "Pausing before going back to work connects “Library break” and “Dinner wasn't a break”."
-    },
-    {
-      "id": "trace-h02-l16",
-      "source": "h02",
-      "target": "l16",
-      "kind": "detail",
-      "relation": "shared-trait",
-      "trait": "Pausing before going back to work",
-      "clue": "Pausing before going back to work · earlier frame",
-      "reveal": "Pausing before going back to work connects “Library break” and “Paused for tea”."
-    },
-    {
-      "id": "trace-l16-h02",
-      "source": "l16",
-      "target": "h02",
-      "kind": "detail",
-      "relation": "shared-trait",
-      "trait": "Pausing before going back to work",
-      "clue": "Pausing before going back to work · later frame",
-      "reveal": "Pausing before going back to work connects “Paused for tea” and “Library break”."
     },
     {
       "id": "trace-b11-d42",
