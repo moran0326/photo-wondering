@@ -58,7 +58,7 @@ function insight(l){return `<details class="connection-note"><summary>About this
 function anotherVisits(){return steps.map((s,i)=>s.photo===current&&i!==cursor&&s.via?i:-1).filter(i=>i>=0)}
 function traceCue(){
  const arrival=tracing?links.find(l=>l.id===steps[cursor]?.via):null;
- const options=outgoing(current).filter(l=>!deleted.has(l.target)&&l.target!==arrival?.source);
+ const options=outgoing(current).filter(l=>l.relation!=='photo-detail'&&!deleted.has(l.target)&&l.target!==arrival?.source);
  const distinct=options.filter((link,i)=>options.findIndex(other=>other.clue===link.clue)===i);
  const others=tracing?anotherVisits():[];
  if(!options.length&&!arrival&&!others.length)return '';
@@ -72,8 +72,113 @@ function traceCue(){
 function infoPanel(p){return `<aside class="info-panel" aria-label="Photo details"><div class="panel-top"><h2>Info</h2>${ib('info','Close photo information','close')}</div><div class="info-title">${icon('image')}<div><strong>${esc(p.title)}</strong><span>${p.imported?'Imported photo':'Fictional archive'}</span></div></div><dl><dt>Date</dt><dd>${fmt(p.date)}</dd>${p.capturedAt?.includes('T')?`<dt>Time</dt><dd>${esc(p.capturedAt.split('T')[1].slice(0,5))}</dd>`:''}<dt>Location</dt><dd>${esc(p.location)}</dd><dt>File</dt><dd>${esc(p.src.split('/').at(-1))}</dd><dt>Dimensions</dt><dd id="imageDimensions">Loading…</dd></dl><div class="info-albums"><span>Albums</span>${albums.filter(a=>a.ids.includes(p.id)).map(a=>`<button data-album="${a.id}">${icon('albums')}${esc(a.name)}</button>`).join('')||'<p>Not in an album</p>'}${button('addAlbum','Add to album','plus','text-button')}</div>${p.imported?'<p class="info-note">This import stays in this tab. It is not uploaded.</p>':''}</aside>`}
 function renderViewer(app){const p=byId(current),route=tracing?ancestry(cursor):[],list=viewerList();
  app.innerHTML=`<div class="viewer-body ${infoOpen?'with-panel':''}"><section class="viewer-photo-area"><div class="photo-viewport ${zoom>1?'zoomed':''}" id="photoViewport" tabindex="-1" role="region" aria-label="${esc(p.title)}"><img id="mainPhoto" src="${esc(p.src)}" alt="${esc(p.alt)}" style="--zoom:${zoom};--rotation:${rotation}deg" draggable="false"><button class="image-nav prev" data-action="${tracing?'back':'prevPhoto'}" aria-label="${tracing?'Previous visited stop':'Previous photo'}" ${tracing&&!(past.length||steps[cursor]?.parent!=null)?'disabled':''}>${icon('back')}</button><button class="image-nav next" data-action="${tracing?'forward':'nextPhoto'}" aria-label="${tracing?(future.length?'Return to next visited stop':childVisits(cursor).length>1?'Choose explored branch':'Revisit explored branch'):'Next photo'}" ${tracing&&!future.length&&!childVisits(cursor).length?'disabled':''}>${icon('forward')}</button>${zoom>1?button('fit','Fit photo',null,'fit-button'):''}</div><div class="viewer-bottom"><div class="photo-location">${icon('pin')}<span>${esc(p.location)}</span></div>${button('path',tracing?`Flow · ${route.length} ${route.length===1?'stop':'stops'}`:'Flow','branch','path-button')}<div class="viewer-zoom">${ib('zoomOut','Zoom out','minus')}<span>${Math.round(zoom*100)}%</span>${ib('zoom','Zoom in','plus')}</div></div>${traceCue()}<div class="filmstrip" aria-label="${tracing?'Current path':'Photo filmstrip'}">${tracing?route.map((i,n)=>`<button class="${i===cursor?'current':''}" data-visit="${i}" aria-label="Visit ${esc(byId(steps[i].photo).title)}">${img(byId(steps[i].photo),'loading="lazy"',true)}</button>${n<route.length-1?'<span class="film-connector"></span>':''}`).join(''):list.map(x=>`<button class="${x.id===current?'current':''}" data-open="${x.id}" aria-label="Open ${esc(x.title)}">${img(x,'loading="lazy"',true)}</button>`).join('')}</div></section>${infoOpen?infoPanel(p):''}</div>`;
- const image=document.querySelector('#mainPhoto');image.onload=()=>{const dim=document.querySelector('#imageDimensions');if(dim)dim.textContent=`${image.naturalWidth} × ${image.naturalHeight}`};if(image.complete)image.onload();image.ondblclick=()=>actions.zoom();setupPan(document.querySelector('#photoViewport'));const film=document.querySelector('.filmstrip'),active=film?.querySelector('.current');if(film&&active)film.scrollLeft=active.offsetLeft-film.offsetLeft-film.clientWidth/2+active.clientWidth/2;
+ const image=document.querySelector('#mainPhoto');image.onload=()=>{const dim=document.querySelector('#imageDimensions');if(dim)dim.textContent=`${image.naturalWidth} × ${image.naturalHeight}`};if(image.complete)image.onload();image.ondblclick=()=>actions.zoom();setupPhotoDetails(image,p);setupPan(document.querySelector('#photoViewport'));const film=document.querySelector('.filmstrip'),active=film?.querySelector('.current');if(film&&active)film.scrollLeft=active.offsetLeft-film.offsetLeft-film.clientWidth/2+active.clientWidth/2;
 }
+function setupPhotoDetails(image, photo) {
+ const details = photo.details?.filter(detail =>
+  detail.links.some(id => links.some(link => link.id === id && !deleted.has(link.target)))
+ ) ?? [];
+ if (!details.length || zoom !== 1 || rotation !== 0) return;
+ image.classList.add('has-photo-details');
+ image.setAttribute('tabindex', '0');
+ image.setAttribute('aria-description', 'Press Enter to explore details.');
+ let press;
+ const clear = () => {
+  if (press) clearTimeout(press.timer);
+  press = null;
+ };
+ image.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  clear();
+  const rect = image.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+  const chosen = details.find(({box: [left, top, width, height]}) =>
+   x >= left && y >= top && x <= left + width && y <= top + height
+  );
+  if (!chosen) return;
+  const {clientX, clientY, pointerId} = event;
+  image.setPointerCapture(pointerId);
+  press = {clientX, clientY, timer:setTimeout(() => {
+   if (image.isConnected) openPhotoDetail(photo, chosen, details, {clientX, clientY, pointerId});
+   clear();
+  }, 420)};
+ });
+ image.addEventListener('pointermove', event => {
+  if (press && Math.hypot(event.clientX-press.clientX,event.clientY-press.clientY) > 12) clear();
+ });
+ for (const event of ['pointerup','pointercancel','lostpointercapture']) image.addEventListener(event,clear);
+ image.addEventListener('contextmenu', event => { if(press) event.preventDefault(); });
+ image.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  openPhotoDetail(photo, details[0], details);
+ });
+}
+
+function openPhotoDetail(photo, detail, details, initialPointer) {
+ const choices = detail.links.map(id=>links.find(link=>link.id===id)).filter(link=>link&&!deleted.has(link.target));
+ if (!choices.length) return;
+ const [left, top, width, height] = detail.box;
+ const cropStyle = `--crop-ratio:${photo.width*width}/${photo.height*height};--crop-width:${100/width}%;--crop-left:${-100*left/width}%;--crop-top:${-100*top/height}%`;
+ const directions = choices.map((link,index)=>
+  `<button class="detail-direction" type="button" data-detail-direction="${esc(link.id)}">${icon(['trace','branch','image'][index%3])}<span>${esc(link.clue)}</span></button>`
+ ).join('');
+ const selector = details.length>1?`<div class="detail-selector" aria-label="Details in this photo">${details.map((item,index)=>
+  `<button class="text-button" type="button" data-detail-index="${index}" aria-pressed="${item===detail}">${esc(item.name)}</button>`
+ ).join('')}</div>`:'';
+ const sheet = modal(`${modalHead(detail.name)}
+  <div class="detail-stage">
+   <div class="detail-crop" style="${cropStyle}">${img(photo,'draggable="false"')}</div>
+   <div class="detail-directions">${directions}</div>
+  </div>${selector}`, 'detail-sheet');
+ const crop=sheet.querySelector('.detail-crop');
+ const controller=new AbortController();
+ const listener={signal:controller.signal};
+ let pointer=initialPointer, hovering=null;
+ function move(event){
+  if(event.pointerId!==pointer?.pointerId)return;
+  const dx=event.clientX-pointer.clientX,dy=event.clientY-pointer.clientY;
+  if(!crop.classList.contains('dragging')&&Math.hypot(dx,dy)<8)return;
+  crop.classList.add('dragging');
+  crop.style.translate=`${dx}px ${dy}px`;
+  hovering?.classList.remove('drop-active');
+  hovering=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-detail-direction]');
+  if(hovering && sheet.contains(hovering))hovering.classList.add('drop-active');
+  else hovering=null;
+ }
+ function choose(id){sheet.close();follow(id);}
+ function finish(event){
+  if(event.pointerId!==pointer?.pointerId)return;
+  const selected=event.type==='pointerup'?hovering?.dataset.detailDirection:null;
+  pointer=null;
+  hovering?.classList.remove('drop-active');
+  hovering=null;
+  crop.classList.remove('dragging');
+  crop.style.translate='';
+  if(selected)choose(selected);
+ }
+ crop.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0)return;
+  event.preventDefault();
+  pointer={clientX:event.clientX,clientY:event.clientY,pointerId:event.pointerId};
+  crop.setPointerCapture(event.pointerId);
+ },listener);
+ window.addEventListener('pointermove',move,listener);
+ window.addEventListener('pointerup',finish,listener);
+ window.addEventListener('pointercancel',finish,listener);
+ sheet.addEventListener('close',()=>controller.abort(),{once:true});
+ sheet.addEventListener('click',event=>{
+  const direction=event.target.closest('[data-detail-direction]');
+  if(direction){choose(direction.dataset.detailDirection);return;}
+  const selection=event.target.closest('[data-detail-index]');
+  if(selection){
+   const next=details[Number(selection.dataset.detailIndex)];
+   if(next!==detail){sheet.close();openPhotoDetail(photo,next,details);}
+  }
+ },listener);
+}
+
 function setupPan(viewport){let start=null;viewport.onpointerdown=e=>{if(zoom<=1||e.target.closest('button'))return;start={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};viewport.setPointerCapture(e.pointerId);viewport.classList.add('panning')};viewport.onpointermove=e=>{if(!start)return;viewport.scrollLeft=start.left-(e.clientX-start.x);viewport.scrollTop=start.top-(e.clientY-start.y)};viewport.onpointerup=viewport.onpointercancel=()=>{start=null;viewport.classList.remove('panning')};}
 function renderPath(app){const active=ancestry(cursor);function node(i){const s=steps[i],p=byId(s.photo),l=links.find(l=>l.id===s.via),children=childVisits(i),repeat=steps.some((v,j)=>j!==i&&v.photo===s.photo);return `<li class="branch-node ${active.includes(i)?'active-route':''}"><div class="branch-edge">${l?esc(l.clue):'Starting photo'}</div><button class="path-photo ${i===cursor?'current-photo':''}" data-visit="${i}">${img(p,'loading="lazy"',true)}<span><strong>${esc(p.title)}</strong><small>${fmt(p.date)}${repeat?' · Also visited on another path':''}</small></span>${i===cursor?'<em>Viewing</em>':icon('arrow')}</button>${children.length?`<ol>${children.map(node).join('')}</ol>`:''}</li>`}app.innerHTML=`<div class="path-heading"><div><h1 tabindex="-1">Your flow</h1><p>${steps.length} explored stops</p></div><div class="path-heading-actions">${button('resetPath','Clear path',null,'text-button')}${button('closePath','Back to photo','back','subtle-button')}</div></div>${steps.length?`<div class="path-legend"><span></span> Current route</div><div class="path-canvas"><ol class="path-tree">${steps.map((s,i)=>s.parent==null?node(i):'').join('')}</ol></div>`:emptyState('No path yet','Follow a Trace under a photo to start a flow.','branch')}`}
 function modal(content,cls=''){const d=document.createElement('dialog');d.className=`sheet ${cls}`;d.innerHTML=content;document.body.append(d);d.addEventListener('close',()=>d.remove());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});d.showModal();return d}

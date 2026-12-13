@@ -28,3 +28,22 @@
 .trace-compare:hover{border-color:#cad6b6}
 .trace-compare svg{width:15px;height:15px;margin-right:6px}
 @media(max-width:760px){.viewer-trace{padding:10px 8px 4px;gap:3px}.viewer-photo-area:has(.viewer-trace) .photo-viewport{min-height:145px}.viewer-trace .trace-compare{font-size:12px}}
+
+.has-photo-details{touch-action:none;-webkit-touch-callout:none}
+.has-photo-details:focus-visible{outline:2px solid #cad6b6;outline-offset:4px}
+.detail-sheet{width:min(calc(100% - 24px),560px);border-radius:20px;overflow:visible}
+.detail-sheet::backdrop{background:#111317aa;backdrop-filter:blur(3px)}
+.detail-stage{display:grid;justify-items:center;gap:22px;padding:10px 0 12px}
+.detail-crop{position:relative;isolation:isolate;width:min(48vw,205px);aspect-ratio:var(--crop-ratio);max-height:34dvh;overflow:hidden;border-radius:13px;box-shadow:0 14px 32px #0005;touch-action:none;cursor:grab;z-index:2;animation:detail-lift .28s cubic-bezier(.2,.75,.25,1) both;transition:translate .22s ease,box-shadow .2s}
+.detail-crop.dragging{cursor:grabbing;pointer-events:none;transition:none;box-shadow:0 23px 46px #0006}
+.detail-crop img{position:absolute;width:var(--crop-width);max-width:none;left:var(--crop-left);top:var(--crop-top);height:auto;pointer-events:none;user-select:none}
+.detail-directions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;width:100%;animation:detail-reveal .24s .05s ease both}
+.detail-direction{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;max-width:100%;padding:8px 13px;border-radius:14px;border:1px solid #8886;background:#8d90831a;color:inherit;text-align:left;transition:transform .18s,background .18s}
+.detail-direction svg{width:17px;height:17px;flex:none}
+.detail-direction:hover,.detail-direction.drop-active{transform:translateY(-3px);background:#82936e48}
+.detail-direction:focus-visible{outline:2px solid #718447;outline-offset:2px}
+.detail-selector{display:flex;flex-wrap:wrap;gap:4px 12px;border-top:1px solid #8885;padding-top:12px}
+.detail-selector [aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+@keyframes detail-lift{from{opacity:0;scale:.86;transform:translateY(8px)}to{opacity:1;scale:1;transform:translateY(0)}}
+@keyframes detail-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.detail-crop,.detail-directions,.detail-direction{animation:none;transition:none}.detail-direction:hover,.detail-direction.drop-active{transform:none}}
