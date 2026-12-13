@@ -47,3 +47,6 @@
 @keyframes detail-lift{from{opacity:0;scale:.86;transform:translateY(8px)}to{opacity:1;scale:1;transform:translateY(0)}}
 @keyframes detail-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.detail-crop,.detail-directions,.detail-direction{animation:none;transition:none}.detail-direction:hover,.detail-direction.drop-active{transform:none}}
+
+.photo-detail-hint{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 6px;padding:3px 8px;color:#c9c8bf;font-size:13px;text-align:center}
+.photo-detail-hint svg{width:15px;height:15px;flex:none}
