@@ -121,18 +121,34 @@ function openPhotoDetail(photo, detail, details, initialPointer) {
  const choices = detail.links.map(id=>links.find(link=>link.id===id)).filter(link=>link&&!deleted.has(link.target));
  if (!choices.length) return;
  const [left, top, width, height] = detail.box;
- const cropStyle = `--crop-ratio:${photo.width*width}/${photo.height*height};--crop-width:${100/width}%;--crop-left:${-100*left/width}%;--crop-top:${-100*top/height}%`;
- const directions = choices.map((link,index)=>
-  `<button class="detail-direction" type="button" data-detail-direction="${esc(link.id)}">${icon(['trace','branch','image'][index%3])}<span>${esc(link.clue)}</span></button>`
+ const rect=document.querySelector('#mainPhoto').getBoundingClientRect();
+ const fromX=rect.left+(left+width/2)*rect.width;
+ const fromY=rect.top+(top+height/2)*rect.height;
+ const mobile=window.innerWidth<760;
+ const cropWidth=Math.min(Math.max(rect.width*width,96),mobile?180:260);
+ const cropHeight=cropWidth*(photo.height*height)/(photo.width*width);
+ const margin=24;
+ const clamp=(value,min,max)=>Math.min(Math.max(value,min),Math.max(min,max));
+ const x=clamp(fromX,cropWidth/2+margin,window.innerWidth-cropWidth/2-margin);
+ const y=clamp(fromY,cropHeight/2+64,window.innerHeight-(mobile?Math.max(140,choices.length*55+83):95)-cropHeight/2);
+ const side=fromX>window.innerWidth/2?'left':'right';
+ const laneWidth=240;
+ const laneX=clamp(side==='left'?x-cropWidth/2-laneWidth-34:x+cropWidth/2+34,18,window.innerWidth-laneWidth-18);
+ const laneY=clamp(y-choices.length*29,75,window.innerHeight-choices.length*63-70);
+ const cropStyle=`--crop-ratio:${photo.width*width}/${photo.height*height};--crop-width:${100/width}%;--crop-left:${-100*left/width}%;--crop-top:${-100*top/height}%;--crop-size:${cropWidth}px;--focus-x:${x}px;--focus-y:${y}px;--from-x:${fromX-x}px;--from-y:${fromY-y}px;--from-scale:${rect.width*width/cropWidth}`;
+ const directions=choices.map((link,index)=>
+  `<button class="detail-direction" type="button" data-detail-direction="${esc(link.id)}" style="--i:${index}"><i aria-hidden="true">${icon(['trace','branch','image'][index%3])}</i><span>${esc(link.clue)}</span></button>`
  ).join('');
- const selector = details.length>1?`<div class="detail-selector" aria-label="Details in this photo">${details.map((item,index)=>
+ const selector=details.length>1?`<div class="detail-selector" aria-label="Details in this photo">${details.map((item,index)=>
   `<button class="text-button" type="button" data-detail-index="${index}" aria-pressed="${item===detail}">${esc(item.name)}</button>`
  ).join('')}</div>`:'';
- const sheet = modal(`${modalHead(detail.name)}
-  <div class="detail-stage">
-   <div class="detail-crop" style="${cropStyle}">${img(photo,'draggable="false"')}</div>
-   <div class="detail-directions">${directions}</div>
-  </div>${selector}`, 'detail-sheet');
+ const sheet=modal(`<div class="detail-top"><h2 id="detail-name">${esc(detail.name)}</h2>${ib('closeModal','Close detail','close')}</div>
+  <div class="detail-crop" style="${cropStyle}"><div class="detail-lift">${img(photo,'draggable="false"')}</div></div>
+  <div class="detail-directions" style="--lane-x:${laneX}px;--lane-y:${laneY}px">${directions}</div>${selector}`,'detail-sheet');
+ sheet.setAttribute('aria-labelledby','detail-name');
+ const closeOnResize=()=>sheet.close();
+ window.addEventListener('resize',closeOnResize,{once:true});
+ sheet.addEventListener('close',()=>window.removeEventListener('resize',closeOnResize),{once:true});
  const crop=sheet.querySelector('.detail-crop');
  const controller=new AbortController();
  const listener={signal:controller.signal};
@@ -158,6 +174,7 @@ function openPhotoDetail(photo, detail, details, initialPointer) {
   crop.classList.remove('dragging');
   crop.style.translate='';
   if(selected)choose(selected);
+  else if(initialPointer) setTimeout(()=>{initialPointer=null;},0);
  }
  crop.addEventListener('pointerdown',event=>{
   if(!event.isPrimary||event.button!==0)return;
@@ -170,6 +187,7 @@ function openPhotoDetail(photo, detail, details, initialPointer) {
  window.addEventListener('pointercancel',finish,listener);
  sheet.addEventListener('close',()=>controller.abort(),{once:true});
  sheet.addEventListener('click',event=>{
+  if(event.target===sheet && !initialPointer){sheet.close();return;}
   const direction=event.target.closest('[data-detail-direction]');
   if(direction){choose(direction.dataset.detailDirection);return;}
   const selection=event.target.closest('[data-detail-index]');
