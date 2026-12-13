@@ -146,15 +146,26 @@ function openPhotoDetail(photo, detail, details, initialPointer) {
  const laneX=clamp(side==='left'?x-cropWidth/2-laneWidth-34:x+cropWidth/2+34,18,window.innerWidth-laneWidth-18);
  const laneY=clamp(y-choices.length*39,66,window.innerHeight-choices.length*82-65);
  const cropStyle=`--crop-ratio:${photo.width*width}/${photo.height*height};--crop-width:${100/width}%;--crop-left:${-100*left/width}%;--crop-top:${-100*top/height}%;--crop-size:${cropWidth}px;--focus-x:${x}px;--focus-y:${y}px;--from-x:${fromX-x}px;--from-y:${fromY-y}px;--from-scale:${rect.width*width/cropWidth}`;
+ const cloudShape = `<svg class="cloud-defs" width="0" height="0" aria-hidden="true">
+  <defs>
+   <path id="detail-cloud-shape" vector-effect="non-scaling-stroke" d="M41 19C50 19 52 7 67 5C83 2 88 10 99 9C107 8 112 3 125 5C141 7 145 18 153 18C179 17 199 30 197 49C195 69 171 77 149 77C135 77 134 83 117 84C105 86 96 81 87 82C69 87 58 77 49 77C25 77 4 67 3 50C2 32 19 20 41 19Z"/>
+   <clipPath id="detail-cloud-clip" clipPathUnits="objectBoundingBox"><use href="#detail-cloud-shape" transform="scale(.005 .011363636)"/></clipPath>
+   <linearGradient id="detail-cloud-rim" x1="0" y1="0" x2=".3" y2="1">
+    <stop stop-color="white" stop-opacity=".81"/>
+    <stop offset=".46" stop-color="white" stop-opacity=".22"/>
+    <stop offset="1" stop-color="white" stop-opacity=".39"/>
+   </linearGradient>
+  </defs>
+ </svg>`;
  const directions=choices.map(({id,title,matches},index)=>
-  `<button class="detail-direction" type="button" data-detail-direction="${esc(id)}" aria-haspopup="dialog" style="--i:${index}"><span class="cloud-copy">${esc(title)}<small>${matches.length+1} photos</small></span><span class="cloud-tail" aria-hidden="true"></span></button>`
+  `<button class="detail-direction" type="button" data-detail-direction="${esc(id)}" aria-haspopup="dialog" style="--i:${index}"><svg class="cloud-rim" viewBox="0 0 200 88" preserveAspectRatio="none" aria-hidden="true"><use href="#detail-cloud-shape"/></svg><span class="cloud-copy">${esc(title)}<small>${matches.length+1} photos</small></span><span class="cloud-tail" aria-hidden="true"></span></button>`
  ).join('');
  const selector=details.length>1?`<div class="detail-selector" aria-label="Details in this photo">${details.map((item,index)=>
   `<button class="text-button" type="button" data-detail-index="${index}" aria-pressed="${item===detail}">${esc(item.name)}</button>`
  ).join('')}</div>`:'';
  const sheet=modal(`<div class="detail-focus" data-side="${side}"><div class="detail-top"><h2 id="detail-name">${esc(detail.name)}</h2>${ib('closeModal','Close detail','close')}</div>
   <div class="detail-crop" style="${cropStyle}"><div class="detail-lift">${img(photo,'draggable="false"')}</div></div>
-  <div class="detail-directions" style="--lane-x:${laneX}px;--lane-y:${laneY}px">${directions}</div>${selector}</div>`,'detail-sheet');
+  <div class="detail-directions" style="--lane-x:${laneX}px;--lane-y:${laneY}px">${cloudShape}${directions}</div>${selector}</div>`,'detail-sheet');
  sheet.setAttribute('aria-labelledby','detail-name');
  const closeOnResize=()=>sheet.close();
  window.addEventListener('resize',closeOnResize,{once:true});
@@ -245,7 +256,7 @@ function openPhotoDetail(photo, detail, details, initialPointer) {
   const selection=event.target.closest('[data-detail-index]');
   if(selection){
    const next=details[Number(selection.dataset.detailIndex)];
-   if(next!==detail){sheet.close();openPhotoDetail(photo,next,details);}
+   if(next!==detail){sheet.addEventListener('close',()=>openPhotoDetail(photo,next,details),{once:true});sheet.close();}
   }
  },listener);
 }
