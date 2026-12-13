@@ -16579,13 +16579,74 @@
       "reveal": "Watching the light through a window connects “Gold light, dirty glass” and “Window after the rain”."
     },
     {
+      "id": "detail-e08-0-f21-e09",
+      "source": "e08",
+      "target": "e09",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Green and cream",
+      "reveal": "Shared detail: Green and cream."
+    },
+    {
       "id": "detail-e08-0-f21",
       "source": "e08",
       "target": "f21",
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Green and cream",
-      "reveal": "Both cups have a dark green body and a pale rim."
+      "reveal": "Both cups have a dark green body and a pale rim.",
+      "collection": {
+        "title": "Green and cream",
+        "links": [
+          "detail-e08-0-f21",
+          "detail-e08-0-f21-e09"
+        ]
+      }
+    },
+    {
+      "id": "detail-e08-0-f56-e09",
+      "source": "e08",
+      "target": "e09",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-e08-0-f56-f21",
+      "source": "e08",
+      "target": "f21",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-e08-0-f56-f55",
+      "source": "e08",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-e08-0-f56-f57",
+      "source": "e08",
+      "target": "f57",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-e08-0-f56-d58",
+      "source": "e08",
+      "target": "d58",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
     },
     {
       "id": "detail-e08-0-f56",
@@ -16594,7 +16655,18 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Cup on a wooden table",
-      "reveal": "A cup appears on a wood surface in both frames."
+      "reveal": "A cup appears on a wood surface in both frames.",
+      "collection": {
+        "title": "Cups on wood",
+        "links": [
+          "detail-e08-0-f56",
+          "detail-e08-0-f56-e09",
+          "detail-e08-0-f56-f21",
+          "detail-e08-0-f56-f55",
+          "detail-e08-0-f56-f57",
+          "detail-e08-0-f56-d58"
+        ]
+      }
     },
     {
       "id": "detail-e08-0-d58",
@@ -16603,7 +16675,13 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "A handle in profile",
-      "reveal": "The second frame shows the handle of a glass mug against a window."
+      "reveal": "The second frame shows the handle of a glass mug against a window.",
+      "collection": {
+        "title": "A handle in profile",
+        "links": [
+          "detail-e08-0-d58"
+        ]
+      }
     },
     {
       "id": "detail-e08-1-e09",
@@ -16612,7 +16690,22 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "The ring in a wider frame",
-      "reveal": "A ring is visible beside the cup in both views."
+      "reveal": "A ring is visible beside the cup in both views.",
+      "collection": {
+        "title": "The ring in a wider frame",
+        "links": [
+          "detail-e08-1-e09"
+        ]
+      }
+    },
+    {
+      "id": "detail-e09-0-e08-f21",
+      "source": "e09",
+      "target": "f21",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Green and cream",
+      "reveal": "Shared detail: Green and cream."
     },
     {
       "id": "detail-e09-0-e08",
@@ -16621,7 +16714,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Closer to the glaze",
-      "reveal": "The second frame crops in on the green and cream cup."
+      "reveal": "The second frame crops in on the green and cream cup.",
+      "collection": {
+        "title": "Green and cream",
+        "links": [
+          "detail-e09-0-e08",
+          "detail-e09-0-e08-f21"
+        ]
+      }
+    },
+    {
+      "id": "detail-e09-0-f21-e08",
+      "source": "e09",
+      "target": "e08",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Green and cream",
+      "reveal": "Shared detail: Green and cream."
     },
     {
       "id": "detail-e09-0-f21",
@@ -16630,7 +16739,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Another green rim",
-      "reveal": "Look for a green cup and dark coaster on the desk."
+      "reveal": "Look for a green cup and dark coaster on the desk.",
+      "collection": {
+        "title": "Green and cream",
+        "links": [
+          "detail-e09-0-f21",
+          "detail-e09-0-f21-e08"
+        ]
+      }
+    },
+    {
+      "id": "detail-f21-0-e08-e09",
+      "source": "f21",
+      "target": "e09",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Green and cream",
+      "reveal": "Shared detail: Green and cream."
     },
     {
       "id": "detail-f21-0-e08",
@@ -16639,7 +16764,59 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Green and cream",
-      "reveal": "Both cups have a pale rim over a green body."
+      "reveal": "Both cups have a pale rim over a green body.",
+      "collection": {
+        "title": "Green and cream",
+        "links": [
+          "detail-f21-0-e08",
+          "detail-f21-0-e08-e09"
+        ]
+      }
+    },
+    {
+      "id": "detail-f21-0-f56-e08",
+      "source": "f21",
+      "target": "e08",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-f21-0-f56-e09",
+      "source": "f21",
+      "target": "e09",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-f21-0-f56-f55",
+      "source": "f21",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-f21-0-f56-f57",
+      "source": "f21",
+      "target": "f57",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-f21-0-f56-d58",
+      "source": "f21",
+      "target": "d58",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
     },
     {
       "id": "detail-f21-0-f56",
@@ -16648,7 +16825,27 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Cup on a wooden table",
-      "reveal": "Both cups sit on a wooden surface."
+      "reveal": "Both cups sit on a wooden surface.",
+      "collection": {
+        "title": "Cups on wood",
+        "links": [
+          "detail-f21-0-f56",
+          "detail-f21-0-f56-e08",
+          "detail-f21-0-f56-e09",
+          "detail-f21-0-f56-f55",
+          "detail-f21-0-f56-f57",
+          "detail-f21-0-f56-d58"
+        ]
+      }
+    },
+    {
+      "id": "detail-f21-1-l09-l16",
+      "source": "f21",
+      "target": "l16",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "The yellow desk lamp",
+      "reveal": "Shared detail: The yellow desk lamp."
     },
     {
       "id": "detail-f21-1-l09",
@@ -16657,7 +16854,14 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "The yellow lamp switched on",
-      "reveal": "A yellow adjustable lamp appears above a desk in both frames."
+      "reveal": "A yellow adjustable lamp appears above a desk in both frames.",
+      "collection": {
+        "title": "The yellow desk lamp",
+        "links": [
+          "detail-f21-1-l09",
+          "detail-f21-1-l09-l16"
+        ]
+      }
     },
     {
       "id": "detail-f55-0-f56",
@@ -16666,7 +16870,22 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "A second view of the face",
-      "reveal": "The face is framed closer in the second view."
+      "reveal": "The face is framed closer in the second view.",
+      "collection": {
+        "title": "Two views at the table",
+        "links": [
+          "detail-f55-0-f56"
+        ]
+      }
+    },
+    {
+      "id": "detail-f55-1-f57-f56",
+      "source": "f55",
+      "target": "f56",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Mug by the chair",
+      "reveal": "Shared detail: Mug by the chair."
     },
     {
       "id": "detail-f55-1-f57",
@@ -16675,7 +16894,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "The mug beside an empty chair",
-      "reveal": "The cup remains visible and the chair is empty in the other frame."
+      "reveal": "The cup remains visible and the chair is empty in the other frame.",
+      "collection": {
+        "title": "Mug by the chair",
+        "links": [
+          "detail-f55-1-f57",
+          "detail-f55-1-f57-f56"
+        ]
+      }
+    },
+    {
+      "id": "detail-f56-0-f57-f55",
+      "source": "f56",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Mug by the chair",
+      "reveal": "Shared detail: Mug by the chair."
     },
     {
       "id": "detail-f56-0-f57",
@@ -16684,7 +16919,50 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Mug beside an empty chair",
-      "reveal": "Both images show a green mug on the table."
+      "reveal": "Both images show a green mug on the table.",
+      "collection": {
+        "title": "Mug by the chair",
+        "links": [
+          "detail-f56-0-f57",
+          "detail-f56-0-f57-f55"
+        ]
+      }
+    },
+    {
+      "id": "detail-f56-0-e08-e09",
+      "source": "f56",
+      "target": "e09",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Green glaze",
+      "reveal": "Shared detail: Green glaze."
+    },
+    {
+      "id": "detail-f56-0-e08-f21",
+      "source": "f56",
+      "target": "f21",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Green glaze",
+      "reveal": "Shared detail: Green glaze."
+    },
+    {
+      "id": "detail-f56-0-e08-f55",
+      "source": "f56",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Green glaze",
+      "reveal": "Shared detail: Green glaze."
+    },
+    {
+      "id": "detail-f56-0-e08-f57",
+      "source": "f56",
+      "target": "f57",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Green glaze",
+      "reveal": "Shared detail: Green glaze."
     },
     {
       "id": "detail-f56-0-e08",
@@ -16693,7 +16971,17 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Green glaze",
-      "reveal": "The green surface fills more of the frame in the other photo."
+      "reveal": "The green surface fills more of the frame in the other photo.",
+      "collection": {
+        "title": "Green glaze",
+        "links": [
+          "detail-f56-0-e08",
+          "detail-f56-0-e08-e09",
+          "detail-f56-0-e08-f21",
+          "detail-f56-0-e08-f55",
+          "detail-f56-0-e08-f57"
+        ]
+      }
     },
     {
       "id": "detail-f56-1-f55",
@@ -16702,7 +16990,22 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "A wider view of the face",
-      "reveal": "The two frames show the same pose from slightly different distances."
+      "reveal": "The two frames show the same pose from slightly different distances.",
+      "collection": {
+        "title": "Two views at the table",
+        "links": [
+          "detail-f56-1-f55"
+        ]
+      }
+    },
+    {
+      "id": "detail-f56-2-d58-l19",
+      "source": "f56",
+      "target": "l19",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Blue windows, warm light",
+      "reveal": "Shared detail: Blue windows, warm light."
     },
     {
       "id": "detail-f56-2-d58",
@@ -16711,7 +17014,41 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Warm light, blue glass",
-      "reveal": "A cool window sits beside warmer indoor light in both pictures."
+      "reveal": "A cool window sits beside warmer indoor light in both pictures.",
+      "collection": {
+        "title": "Blue windows, warm light",
+        "links": [
+          "detail-f56-2-d58",
+          "detail-f56-2-d58-l19"
+        ]
+      }
+    },
+    {
+      "id": "detail-f56-2-f09-d30",
+      "source": "f56",
+      "target": "d30",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Kitchen windows",
+      "reveal": "Shared detail: Kitchen windows."
+    },
+    {
+      "id": "detail-f56-2-f09-f55",
+      "source": "f56",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Kitchen windows",
+      "reveal": "Shared detail: Kitchen windows."
+    },
+    {
+      "id": "detail-f56-2-f09-f57",
+      "source": "f56",
+      "target": "f57",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Kitchen windows",
+      "reveal": "Shared detail: Kitchen windows."
     },
     {
       "id": "detail-f56-2-f09",
@@ -16720,7 +17057,25 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "A window filling the frame",
-      "reveal": "The second frame is mostly window."
+      "reveal": "The second frame is mostly window.",
+      "collection": {
+        "title": "Kitchen windows",
+        "links": [
+          "detail-f56-2-f09",
+          "detail-f56-2-f09-d30",
+          "detail-f56-2-f09-f55",
+          "detail-f56-2-f09-f57"
+        ]
+      }
+    },
+    {
+      "id": "detail-f57-0-f56-f55",
+      "source": "f57",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Mug by the chair",
+      "reveal": "Shared detail: Mug by the chair."
     },
     {
       "id": "detail-f57-0-f56",
@@ -16729,7 +17084,59 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Mug beside an occupied chair",
-      "reveal": "A green mug sits to the right of the chair in both frames."
+      "reveal": "A green mug sits to the right of the chair in both frames.",
+      "collection": {
+        "title": "Mug by the chair",
+        "links": [
+          "detail-f57-0-f56",
+          "detail-f57-0-f56-f55"
+        ]
+      }
+    },
+    {
+      "id": "detail-f57-0-e08-e09",
+      "source": "f57",
+      "target": "e09",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-f57-0-e08-f21",
+      "source": "f57",
+      "target": "f21",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-f57-0-e08-f55",
+      "source": "f57",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-f57-0-e08-f56",
+      "source": "f57",
+      "target": "f56",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-f57-0-e08-d58",
+      "source": "f57",
+      "target": "d58",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
     },
     {
       "id": "detail-f57-0-e08",
@@ -16738,7 +17145,63 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Green against wood",
-      "reveal": "Both photos set a green cup against a wooden surface."
+      "reveal": "Both photos set a green cup against a wooden surface.",
+      "collection": {
+        "title": "Cups on wood",
+        "links": [
+          "detail-f57-0-e08",
+          "detail-f57-0-e08-e09",
+          "detail-f57-0-e08-f21",
+          "detail-f57-0-e08-f55",
+          "detail-f57-0-e08-f56",
+          "detail-f57-0-e08-d58"
+        ]
+      }
+    },
+    {
+      "id": "detail-d58-0-e08-e09",
+      "source": "d58",
+      "target": "e09",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-d58-0-e08-f21",
+      "source": "d58",
+      "target": "f21",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-d58-0-e08-f55",
+      "source": "d58",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-d58-0-e08-f56",
+      "source": "d58",
+      "target": "f56",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
+    },
+    {
+      "id": "detail-d58-0-e08-f57",
+      "source": "d58",
+      "target": "f57",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Cups on wood",
+      "reveal": "Shared detail: Cups on wood."
     },
     {
       "id": "detail-d58-0-e08",
@@ -16747,7 +17210,27 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Another cup on wood",
-      "reveal": "Both photos show a drink vessel on a wood surface."
+      "reveal": "Both photos show a drink vessel on a wood surface.",
+      "collection": {
+        "title": "Cups on wood",
+        "links": [
+          "detail-d58-0-e08",
+          "detail-d58-0-e08-e09",
+          "detail-d58-0-e08-f21",
+          "detail-d58-0-e08-f55",
+          "detail-d58-0-e08-f56",
+          "detail-d58-0-e08-f57"
+        ]
+      }
+    },
+    {
+      "id": "detail-d58-1-j12-j13",
+      "source": "d58",
+      "target": "j13",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Through wet glass",
+      "reveal": "Shared detail: Through wet glass."
     },
     {
       "id": "detail-d58-1-j12",
@@ -16756,7 +17239,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Raindrops in front of street lights",
-      "reveal": "Droplets sit in front of a blue street scene in both frames."
+      "reveal": "Droplets sit in front of a blue street scene in both frames.",
+      "collection": {
+        "title": "Through wet glass",
+        "links": [
+          "detail-d58-1-j12",
+          "detail-d58-1-j12-j13"
+        ]
+      }
+    },
+    {
+      "id": "detail-d58-1-f56-l19",
+      "source": "d58",
+      "target": "l19",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Blue windows, warm light",
+      "reveal": "Shared detail: Blue windows, warm light."
     },
     {
       "id": "detail-d58-1-f56",
@@ -16765,7 +17264,14 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "A blue window indoors",
-      "reveal": "Both views put cool window light near warm indoor light."
+      "reveal": "Both views put cool window light near warm indoor light.",
+      "collection": {
+        "title": "Blue windows, warm light",
+        "links": [
+          "detail-d58-1-f56",
+          "detail-d58-1-f56-l19"
+        ]
+      }
     },
     {
       "id": "detail-f09-0-j13",
@@ -16774,7 +17280,40 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Looking through droplets",
-      "reveal": "Drops are visible on the glass in both frames."
+      "reveal": "Drops are visible on the glass in both frames.",
+      "collection": {
+        "title": "Looking through droplets",
+        "links": [
+          "detail-f09-0-j13"
+        ]
+      }
+    },
+    {
+      "id": "detail-f09-0-d30-f55",
+      "source": "f09",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Kitchen windows",
+      "reveal": "Shared detail: Kitchen windows."
+    },
+    {
+      "id": "detail-f09-0-d30-f56",
+      "source": "f09",
+      "target": "f56",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Kitchen windows",
+      "reveal": "Shared detail: Kitchen windows."
+    },
+    {
+      "id": "detail-f09-0-d30-f57",
+      "source": "f09",
+      "target": "f57",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Kitchen windows",
+      "reveal": "Shared detail: Kitchen windows."
     },
     {
       "id": "detail-f09-0-d30",
@@ -16783,7 +17322,25 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "A kitchen window in direct light",
-      "reveal": "Both images frame a window above a kitchen counter."
+      "reveal": "Both images frame a window above a kitchen counter.",
+      "collection": {
+        "title": "Kitchen windows",
+        "links": [
+          "detail-f09-0-d30",
+          "detail-f09-0-d30-f55",
+          "detail-f09-0-d30-f56",
+          "detail-f09-0-d30-f57"
+        ]
+      }
+    },
+    {
+      "id": "detail-j12-0-j13-d58",
+      "source": "j12",
+      "target": "d58",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Through wet glass",
+      "reveal": "Shared detail: Through wet glass."
     },
     {
       "id": "detail-j12-0-j13",
@@ -16792,7 +17349,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "A second focus through the glass",
-      "reveal": "The bright storefront is softer in the other frame."
+      "reveal": "The bright storefront is softer in the other frame.",
+      "collection": {
+        "title": "Through wet glass",
+        "links": [
+          "detail-j12-0-j13",
+          "detail-j12-0-j13-d58"
+        ]
+      }
+    },
+    {
+      "id": "detail-j12-0-d58-j13",
+      "source": "j12",
+      "target": "j13",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Through wet glass",
+      "reveal": "Shared detail: Through wet glass."
     },
     {
       "id": "detail-j12-0-d58",
@@ -16801,7 +17374,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Warm lights behind droplets",
-      "reveal": "Both frames have warm points of light seen through wet glass."
+      "reveal": "Both frames have warm points of light seen through wet glass.",
+      "collection": {
+        "title": "Through wet glass",
+        "links": [
+          "detail-j12-0-d58",
+          "detail-j12-0-d58-j13"
+        ]
+      }
+    },
+    {
+      "id": "detail-j13-0-j12-d58",
+      "source": "j13",
+      "target": "d58",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Through wet glass",
+      "reveal": "Shared detail: Through wet glass."
     },
     {
       "id": "detail-j13-0-j12",
@@ -16810,7 +17399,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "A sharper view through glass",
-      "reveal": "The storefront appears more defined in the other frame."
+      "reveal": "The storefront appears more defined in the other frame.",
+      "collection": {
+        "title": "Through wet glass",
+        "links": [
+          "detail-j13-0-j12",
+          "detail-j13-0-j12-d58"
+        ]
+      }
+    },
+    {
+      "id": "detail-j13-0-d58-j12",
+      "source": "j13",
+      "target": "j12",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Through wet glass",
+      "reveal": "Shared detail: Through wet glass."
     },
     {
       "id": "detail-j13-0-d58",
@@ -16819,7 +17424,41 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Yellow reflections",
-      "reveal": "Warm points of light appear on or through the glass in both frames."
+      "reveal": "Warm points of light appear on or through the glass in both frames.",
+      "collection": {
+        "title": "Through wet glass",
+        "links": [
+          "detail-j13-0-d58",
+          "detail-j13-0-d58-j12"
+        ]
+      }
+    },
+    {
+      "id": "detail-d30-0-f56-f09",
+      "source": "d30",
+      "target": "f09",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Kitchen windows",
+      "reveal": "Shared detail: Kitchen windows."
+    },
+    {
+      "id": "detail-d30-0-f56-f55",
+      "source": "d30",
+      "target": "f55",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Kitchen windows",
+      "reveal": "Shared detail: Kitchen windows."
+    },
+    {
+      "id": "detail-d30-0-f56-f57",
+      "source": "d30",
+      "target": "f57",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Kitchen windows",
+      "reveal": "Shared detail: Kitchen windows."
     },
     {
       "id": "detail-d30-0-f56",
@@ -16828,7 +17467,16 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "The kitchen lit from inside",
-      "reveal": "Look at how the warm light falls on different surfaces in the two kitchen photographs."
+      "reveal": "Look at how the warm light falls on different surfaces in the two kitchen photographs.",
+      "collection": {
+        "title": "Kitchen windows",
+        "links": [
+          "detail-d30-0-f56",
+          "detail-d30-0-f56-f09",
+          "detail-d30-0-f56-f55",
+          "detail-d30-0-f56-f57"
+        ]
+      }
     },
     {
       "id": "detail-h19-0-h20",
@@ -16837,7 +17485,13 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Corner with a panel in place",
-      "reveal": "A taped panel is visible across the corner in the second version."
+      "reveal": "A taped panel is visible across the corner in the second version.",
+      "collection": {
+        "title": "The model corner",
+        "links": [
+          "detail-h19-0-h20"
+        ]
+      }
     },
     {
       "id": "detail-h19-1-h20",
@@ -16846,7 +17500,13 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Slats from a closer angle",
-      "reveal": "The pieces appear again from a different camera position."
+      "reveal": "The pieces appear again from a different camera position.",
+      "collection": {
+        "title": "The model corner",
+        "links": [
+          "detail-h19-1-h20"
+        ]
+      }
     },
     {
       "id": "detail-h20-0-h19",
@@ -16855,7 +17515,22 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "The open corner",
-      "reveal": "The same model corner is exposed in the other version."
+      "reveal": "The same model corner is exposed in the other version.",
+      "collection": {
+        "title": "The model corner",
+        "links": [
+          "detail-h20-0-h19"
+        ]
+      }
+    },
+    {
+      "id": "detail-h13-0-h14-i22",
+      "source": "h13",
+      "target": "i22",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Strings and fretboard",
+      "reveal": "Shared detail: Strings and fretboard."
     },
     {
       "id": "detail-h13-0-h14",
@@ -16864,7 +17539,32 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Closer to the strings",
-      "reveal": "The next frame is close to the fingers and strings."
+      "reveal": "The next frame is close to the fingers and strings.",
+      "collection": {
+        "title": "Strings and fretboard",
+        "links": [
+          "detail-h13-0-h14",
+          "detail-h13-0-h14-i22"
+        ]
+      }
+    },
+    {
+      "id": "detail-h13-0-h19-h14",
+      "source": "h13",
+      "target": "h14",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Parallel lines",
+      "reveal": "Shared detail: Parallel lines."
+    },
+    {
+      "id": "detail-h13-0-h19-h20",
+      "source": "h13",
+      "target": "h20",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Parallel lines",
+      "reveal": "Shared detail: Parallel lines."
     },
     {
       "id": "detail-h13-0-h19",
@@ -16873,7 +17573,24 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Parallel lines",
-      "reveal": "The lines of the strings give way to another set of parallel lines on a model."
+      "reveal": "The lines of the strings give way to another set of parallel lines on a model.",
+      "collection": {
+        "title": "Parallel lines",
+        "links": [
+          "detail-h13-0-h19",
+          "detail-h13-0-h19-h14",
+          "detail-h13-0-h19-h20"
+        ]
+      }
+    },
+    {
+      "id": "detail-h14-0-h13-i22",
+      "source": "h14",
+      "target": "i22",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Strings and fretboard",
+      "reveal": "Shared detail: Strings and fretboard."
     },
     {
       "id": "detail-h14-0-h13",
@@ -16882,7 +17599,59 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Pull back from the strings",
-      "reveal": "The wider view includes the player and the room."
+      "reveal": "The wider view includes the player and the room.",
+      "collection": {
+        "title": "Strings and fretboard",
+        "links": [
+          "detail-h14-0-h13",
+          "detail-h14-0-h13-i22"
+        ]
+      }
+    },
+    {
+      "id": "detail-d11-0-e10-f49",
+      "source": "d11",
+      "target": "f49",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Evan",
+      "reveal": "Shared detail: Evan."
+    },
+    {
+      "id": "detail-d11-0-e10-f50",
+      "source": "d11",
+      "target": "f50",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Evan",
+      "reveal": "Shared detail: Evan."
+    },
+    {
+      "id": "detail-d11-0-e10-f52",
+      "source": "d11",
+      "target": "f52",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Evan",
+      "reveal": "Shared detail: Evan."
+    },
+    {
+      "id": "detail-d11-0-e10-f53",
+      "source": "d11",
+      "target": "f53",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Evan",
+      "reveal": "Shared detail: Evan."
+    },
+    {
+      "id": "detail-d11-0-e10-f54",
+      "source": "d11",
+      "target": "f54",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Evan",
+      "reveal": "Shared detail: Evan."
     },
     {
       "id": "detail-d11-0-e10",
@@ -16891,7 +17660,18 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Evan in another photo",
-      "reveal": "Both photos are labelled Evan in this fictional archive."
+      "reveal": "Both photos are labelled Evan in this fictional archive.",
+      "collection": {
+        "title": "Evan",
+        "links": [
+          "detail-d11-0-e10",
+          "detail-d11-0-e10-f49",
+          "detail-d11-0-e10-f50",
+          "detail-d11-0-e10-f52",
+          "detail-d11-0-e10-f53",
+          "detail-d11-0-e10-f54"
+        ]
+      }
     },
     {
       "id": "detail-d11-1-s03",
@@ -16900,7 +17680,58 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Wider view of a shelter",
-      "reveal": "Both frames show glass and dark metal posts around a bus shelter."
+      "reveal": "Both frames show glass and dark metal posts around a bus shelter.",
+      "collection": {
+        "title": "Glass at the shelter",
+        "links": [
+          "detail-d11-1-s03"
+        ]
+      }
+    },
+    {
+      "id": "detail-e10-0-d11-f49",
+      "source": "e10",
+      "target": "f49",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Evan",
+      "reveal": "Shared detail: Evan."
+    },
+    {
+      "id": "detail-e10-0-d11-f50",
+      "source": "e10",
+      "target": "f50",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Evan",
+      "reveal": "Shared detail: Evan."
+    },
+    {
+      "id": "detail-e10-0-d11-f52",
+      "source": "e10",
+      "target": "f52",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Evan",
+      "reveal": "Shared detail: Evan."
+    },
+    {
+      "id": "detail-e10-0-d11-f53",
+      "source": "e10",
+      "target": "f53",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Evan",
+      "reveal": "Shared detail: Evan."
+    },
+    {
+      "id": "detail-e10-0-d11-f54",
+      "source": "e10",
+      "target": "f54",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Evan",
+      "reveal": "Shared detail: Evan."
     },
     {
       "id": "detail-e10-0-d11",
@@ -16909,7 +17740,27 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Evan in another photo",
-      "reveal": "Both photos are labelled Evan in this fictional archive."
+      "reveal": "Both photos are labelled Evan in this fictional archive.",
+      "collection": {
+        "title": "Evan",
+        "links": [
+          "detail-e10-0-d11",
+          "detail-e10-0-d11-f49",
+          "detail-e10-0-d11-f50",
+          "detail-e10-0-d11-f52",
+          "detail-e10-0-d11-f53",
+          "detail-e10-0-d11-f54"
+        ]
+      }
+    },
+    {
+      "id": "detail-e10-0-e11-e04",
+      "source": "e10",
+      "target": "e04",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Framing at the table",
+      "reveal": "Shared detail: Framing at the table."
     },
     {
       "id": "detail-e10-0-e11",
@@ -16918,7 +17769,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "A hand in front of the face",
-      "reveal": "The near-repeat brings a hand between the face and the camera."
+      "reveal": "The near-repeat brings a hand between the face and the camera.",
+      "collection": {
+        "title": "Framing at the table",
+        "links": [
+          "detail-e10-0-e11",
+          "detail-e10-0-e11-e04"
+        ]
+      }
+    },
+    {
+      "id": "detail-e11-0-e10-e04",
+      "source": "e11",
+      "target": "e04",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Framing at the table",
+      "reveal": "Shared detail: Framing at the table."
     },
     {
       "id": "detail-e11-0-e10",
@@ -16927,7 +17794,14 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "The face without a hand in front",
-      "reveal": "The nearby frame shows the face fully visible."
+      "reveal": "The nearby frame shows the face fully visible.",
+      "collection": {
+        "title": "Framing at the table",
+        "links": [
+          "detail-e11-0-e10",
+          "detail-e11-0-e10-e04"
+        ]
+      }
     },
     {
       "id": "detail-s03-0-d11",
@@ -16936,7 +17810,13 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Glass and dark metal posts",
-      "reveal": "Both frames have glass panels and dark metal frames."
+      "reveal": "Both frames have glass panels and dark metal frames.",
+      "collection": {
+        "title": "Glass at the shelter",
+        "links": [
+          "detail-s03-0-d11"
+        ]
+      }
     },
     {
       "id": "detail-k02-0-l14",
@@ -16945,7 +17825,13 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Another hand on a knob",
-      "reveal": "Both frames show a hand touching a knob on a desktop instrument."
+      "reveal": "Both frames show a hand touching a knob on a desktop instrument.",
+      "collection": {
+        "title": "Hands at the controls",
+        "links": [
+          "detail-k02-0-l14"
+        ]
+      }
     },
     {
       "id": "detail-l14-0-k02",
@@ -16954,7 +17840,13 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Knobs in a tighter frame",
-      "reveal": "The controls and hand take up more of the other frame."
+      "reveal": "The controls and hand take up more of the other frame.",
+      "collection": {
+        "title": "Hands at the controls",
+        "links": [
+          "detail-l14-0-k02"
+        ]
+      }
     },
     {
       "id": "detail-l14-1-l16",
@@ -16963,7 +17855,22 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "A cup in a wider desk view",
-      "reveal": "Both frames show a cup near music equipment."
+      "reveal": "Both frames show a cup near music equipment.",
+      "collection": {
+        "title": "A cup in a wider desk view",
+        "links": [
+          "detail-l14-1-l16"
+        ]
+      }
+    },
+    {
+      "id": "detail-l09-0-f21-l16",
+      "source": "l09",
+      "target": "l16",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "The yellow desk lamp",
+      "reveal": "Shared detail: The yellow desk lamp."
     },
     {
       "id": "detail-l09-0-f21",
@@ -16972,7 +17879,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Yellow lamp in daylight",
-      "reveal": "The other view shows a yellow adjustable lamp in brighter light."
+      "reveal": "The other view shows a yellow adjustable lamp in brighter light.",
+      "collection": {
+        "title": "The yellow desk lamp",
+        "links": [
+          "detail-l09-0-f21",
+          "detail-l09-0-f21-l16"
+        ]
+      }
+    },
+    {
+      "id": "detail-l09-0-l16-f21",
+      "source": "l09",
+      "target": "f21",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "The yellow desk lamp",
+      "reveal": "Shared detail: The yellow desk lamp."
     },
     {
       "id": "detail-l09-0-l16",
@@ -16981,7 +17904,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "The light on the desk",
-      "reveal": "The lamp and chair return in a brighter view of the desk."
+      "reveal": "The lamp and chair return in a brighter view of the desk.",
+      "collection": {
+        "title": "The yellow desk lamp",
+        "links": [
+          "detail-l09-0-l16",
+          "detail-l09-0-l16-f21"
+        ]
+      }
+    },
+    {
+      "id": "detail-l16-0-l09-f21",
+      "source": "l16",
+      "target": "f21",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "The yellow desk lamp",
+      "reveal": "Shared detail: The yellow desk lamp."
     },
     {
       "id": "detail-l16-0-l09",
@@ -16990,7 +17929,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "The wall around the lamp in shadow",
-      "reveal": "Both photos show warm light cast onto the wall by a desk lamp."
+      "reveal": "Both photos show warm light cast onto the wall by a desk lamp.",
+      "collection": {
+        "title": "The yellow desk lamp",
+        "links": [
+          "detail-l16-0-l09",
+          "detail-l16-0-l09-f21"
+        ]
+      }
+    },
+    {
+      "id": "detail-l19-0-d58-f56",
+      "source": "l19",
+      "target": "f56",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Blue windows, warm light",
+      "reveal": "Shared detail: Blue windows, warm light."
     },
     {
       "id": "detail-l19-0-d58",
@@ -16999,7 +17954,23 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "Blue glass and warm lights",
-      "reveal": "Warm fixtures appear against blue windows in both views."
+      "reveal": "Warm fixtures appear against blue windows in both views.",
+      "collection": {
+        "title": "Blue windows, warm light",
+        "links": [
+          "detail-l19-0-d58",
+          "detail-l19-0-d58-f56"
+        ]
+      }
+    },
+    {
+      "id": "detail-l19-0-f56-d58",
+      "source": "l19",
+      "target": "d58",
+      "kind": "detail",
+      "relation": "photo-detail",
+      "clue": "Blue windows, warm light",
+      "reveal": "Shared detail: Blue windows, warm light."
     },
     {
       "id": "detail-l19-0-f56",
@@ -17008,7 +17979,14 @@
       "kind": "detail",
       "relation": "photo-detail",
       "clue": "A blue window in a warm room",
-      "reveal": "The same cool and warm contrast is visible in a kitchen."
+      "reveal": "The same cool and warm contrast is visible in a kitchen.",
+      "collection": {
+        "title": "Blue windows, warm light",
+        "links": [
+          "detail-l19-0-f56",
+          "detail-l19-0-f56-d58"
+        ]
+      }
     }
   ],
   "albums": [],

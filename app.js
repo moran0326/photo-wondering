@@ -77,7 +77,11 @@ ${traceCue()}<div class="filmstrip" aria-label="${tracing?'Current path':'Photo 
 }
 function setupPhotoDetails(image, photo) {
  const details = photo.details?.filter(detail =>
-  detail.links.some(id => links.some(link => link.id === id && !deleted.has(link.target)))
+  detail.links.some(id => {
+   const anchor = links.find(link => link.id === id);
+   return anchor && (anchor.collection?.links ?? [id]).some(choice =>
+    links.some(link => link.id === choice && !deleted.has(link.target)));
+  })
  ) ?? [];
  if (!details.length || zoom !== 1 || rotation !== 0) return;
  image.classList.add('has-photo-details');
@@ -118,33 +122,39 @@ function setupPhotoDetails(image, photo) {
 }
 
 function openPhotoDetail(photo, detail, details, initialPointer) {
- const choices = detail.links.map(id=>links.find(link=>link.id===id)).filter(link=>link&&!deleted.has(link.target));
+ const choices = detail.links.map(id => links.find(link => link.id === id)).flatMap(link => {
+  if (!link) return [];
+  const matches = (link.collection?.links ?? [link.id])
+   .map(id => links.find(edge => edge.id === id))
+   .filter(edge => edge && !deleted.has(edge.target));
+  return matches.length ? [{id: link.id, title: link.collection?.title ?? link.clue, matches}] : [];
+ });
  if (!choices.length) return;
  const [left, top, width, height] = detail.box;
  const rect=document.querySelector('#mainPhoto').getBoundingClientRect();
  const fromX=rect.left+(left+width/2)*rect.width;
  const fromY=rect.top+(top+height/2)*rect.height;
- const mobile=window.innerWidth<760;
- const cropWidth=Math.min(Math.max(rect.width*width,96),mobile?180:260);
+ const mobile=window.innerWidth<760 || window.innerHeight<460;
+ const cropWidth=Math.min(Math.max(rect.width*width,96),mobile?160:260,window.innerHeight*(mobile?.29:.48)*(photo.width*width)/(photo.height*height));
  const cropHeight=cropWidth*(photo.height*height)/(photo.width*width);
  const margin=24;
  const clamp=(value,min,max)=>Math.min(Math.max(value,min),Math.max(min,max));
  const x=clamp(fromX,cropWidth/2+margin,window.innerWidth-cropWidth/2-margin);
- const y=clamp(fromY,cropHeight/2+64,window.innerHeight-(mobile?Math.max(140,choices.length*55+83):95)-cropHeight/2);
+ const y=clamp(fromY,cropHeight/2+64,window.innerHeight-(mobile?Math.max(130,choices.length*72+82):95)-cropHeight/2);
  const side=fromX>window.innerWidth/2?'left':'right';
- const laneWidth=240;
+ const laneWidth=254;
  const laneX=clamp(side==='left'?x-cropWidth/2-laneWidth-34:x+cropWidth/2+34,18,window.innerWidth-laneWidth-18);
- const laneY=clamp(y-choices.length*29,75,window.innerHeight-choices.length*63-70);
+ const laneY=clamp(y-choices.length*39,66,window.innerHeight-choices.length*82-65);
  const cropStyle=`--crop-ratio:${photo.width*width}/${photo.height*height};--crop-width:${100/width}%;--crop-left:${-100*left/width}%;--crop-top:${-100*top/height}%;--crop-size:${cropWidth}px;--focus-x:${x}px;--focus-y:${y}px;--from-x:${fromX-x}px;--from-y:${fromY-y}px;--from-scale:${rect.width*width/cropWidth}`;
- const directions=choices.map((link,index)=>
-  `<button class="detail-direction" type="button" data-detail-direction="${esc(link.id)}" style="--i:${index}"><i aria-hidden="true">${icon(['trace','branch','image'][index%3])}</i><span>${esc(link.clue)}</span></button>`
+ const directions=choices.map(({id,title,matches},index)=>
+  `<button class="detail-direction" type="button" data-detail-direction="${esc(id)}" aria-haspopup="dialog" style="--i:${index}"><span class="cloud-copy">${esc(title)}<small>${matches.length+1} photos</small></span><span class="cloud-tail" aria-hidden="true"></span></button>`
  ).join('');
  const selector=details.length>1?`<div class="detail-selector" aria-label="Details in this photo">${details.map((item,index)=>
   `<button class="text-button" type="button" data-detail-index="${index}" aria-pressed="${item===detail}">${esc(item.name)}</button>`
  ).join('')}</div>`:'';
- const sheet=modal(`<div class="detail-top"><h2 id="detail-name">${esc(detail.name)}</h2>${ib('closeModal','Close detail','close')}</div>
+ const sheet=modal(`<div class="detail-focus" data-side="${side}"><div class="detail-top"><h2 id="detail-name">${esc(detail.name)}</h2>${ib('closeModal','Close detail','close')}</div>
   <div class="detail-crop" style="${cropStyle}"><div class="detail-lift">${img(photo,'draggable="false"')}</div></div>
-  <div class="detail-directions" style="--lane-x:${laneX}px;--lane-y:${laneY}px">${directions}</div>${selector}`,'detail-sheet');
+  <div class="detail-directions" style="--lane-x:${laneX}px;--lane-y:${laneY}px">${directions}</div>${selector}</div>`,'detail-sheet');
  sheet.setAttribute('aria-labelledby','detail-name');
  const closeOnResize=()=>sheet.close();
  window.addEventListener('resize',closeOnResize,{once:true});
@@ -154,27 +164,61 @@ function openPhotoDetail(photo, detail, details, initialPointer) {
  const listener={signal:controller.signal};
  let pointer=initialPointer, hovering=null;
  function move(event){
-  if(event.pointerId!==pointer?.pointerId)return;
+  if(event.pointerId!==pointer?.pointerId || !sheet.open)return;
   const dx=event.clientX-pointer.clientX,dy=event.clientY-pointer.clientY;
   if(!crop.classList.contains('dragging')&&Math.hypot(dx,dy)<8)return;
   crop.classList.add('dragging');
+  sheet.classList.add('dragging-detail');
   crop.style.translate=`${dx}px ${dy}px`;
   hovering?.classList.remove('drop-active');
   hovering=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-detail-direction]');
   if(hovering && sheet.contains(hovering))hovering.classList.add('drop-active');
   else hovering=null;
  }
- function choose(id){sheet.close();follow(id);}
+ const focus = sheet.querySelector('.detail-focus');
+ let collection;
+ let activeCloud;
+ function choose(id){
+  const {title, matches} = choices.find(choice => choice.id === id);
+  activeCloud = sheet.querySelector(`[data-detail-direction="${id}"]`);
+  const items = [{photo, id: ''}, ...matches.map(edge => ({photo: byId(edge.target), id: edge.id}))];
+  collection = document.createElement('section');
+  collection.className = 'detail-collection';
+  collection.innerHTML = `<div class="collection-bar">${ib('backDetail','Back to detail','back')}${ib('closeModal','Close collection','close')}</div>
+   <header><h2 id="collection-title" tabindex="-1">${esc(title)}</h2><p>${items.length} photos</p></header>
+   <div class="collection-photos">${items.map(({photo: item, id}) =>
+    `<button type="button" data-collection-photo="${esc(id)}" ${id ? '' : 'class="collection-origin"'}>
+     ${img(item,'draggable="false"',true)}
+     <span>${id ? esc(item.title) : 'Starting photo'}</span>
+    </button>`).join('')}</div>`;
+  focus.hidden = true;
+  sheet.append(collection);
+  sheet.setAttribute('aria-labelledby','collection-title');
+  collection.querySelector('h2').focus();
+ }
+ function backToDetail(){
+  collection.remove();
+  collection = null;
+  focus.hidden = false;
+  sheet.setAttribute('aria-labelledby','detail-name');
+  activeCloud.focus();
+ }
+ sheet.addEventListener('cancel',event=>{
+  if (!collection) return;
+  event.preventDefault();
+  backToDetail();
+ },listener);
  function finish(event){
-  if(event.pointerId!==pointer?.pointerId)return;
+  if(event.pointerId!==pointer?.pointerId || !sheet.open)return;
   const selected=event.type==='pointerup'?hovering?.dataset.detailDirection:null;
   pointer=null;
   hovering?.classList.remove('drop-active');
   hovering=null;
   crop.classList.remove('dragging');
+  sheet.classList.remove('dragging-detail');
   crop.style.translate='';
   if(selected)choose(selected);
-  else if(initialPointer) setTimeout(()=>{initialPointer=null;},0);
+  if(initialPointer) setTimeout(()=>{initialPointer=null;},0);
  }
  crop.addEventListener('pointerdown',event=>{
   if(!event.isPrimary||event.button!==0)return;
@@ -188,6 +232,14 @@ function openPhotoDetail(photo, detail, details, initialPointer) {
  sheet.addEventListener('close',()=>controller.abort(),{once:true});
  sheet.addEventListener('click',event=>{
   if(event.target===sheet && !initialPointer){sheet.close();return;}
+  if(event.target.closest('[data-action="backDetail"]')){backToDetail();return;}
+  const item=event.target.closest('[data-collection-photo]');
+  if(item){
+   const id=item.dataset.collectionPhoto;
+   sheet.close();
+   if(id)follow(id);
+   return;
+  }
   const direction=event.target.closest('[data-detail-direction]');
   if(direction){choose(direction.dataset.detailDirection);return;}
   const selection=event.target.closest('[data-detail-index]');
